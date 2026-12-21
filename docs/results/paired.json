@@ -1,0 +1,66 @@
+{
+  "protocol": {
+    "unit": "all test users, paired across methods, with replacement",
+    "replicates": 1000,
+    "rng_seed": 20261206,
+    "confidence": 0.95,
+    "familywise_bonferroni_confidence": 0.9875,
+    "scope": "overall GAUC differences, conditional on these fixed one-seed predictions"
+  },
+  "resampled_users": 2063682,
+  "valid_users": 1141206,
+  "comparisons": [
+    {
+      "baseline": "din",
+      "gauc_difference": 0.006864872344533729,
+      "ci95": [
+        0.006639415070934127,
+        0.007092217013799248
+      ],
+      "bonferroni_ci98_75": [
+        0.006547542801591069,
+        0.007149646832452875
+      ],
+      "bootstrap_standard_error": 0.00011901780643984986
+    },
+    {
+      "baseline": "dien",
+      "gauc_difference": 0.02308979739265642,
+      "ci95": [
+        0.022766535816391206,
+        0.023450570013569285
+      ],
+      "bonferroni_ci98_75": [
+        0.022660717549465522,
+        0.023523637986672022
+      ],
+      "bootstrap_standard_error": 0.00017710946070181014
+    },
+    {
+      "baseline": "sim-hard",
+      "gauc_difference": 0.0010851876284836929,
+      "ci95": [
+        0.0008882471584232254,
+        0.0012751129732059547
+      ],
+      "bonferroni_ci98_75": [
+        0.0008298969773135182,
+        0.0012971988429227874
+      ],
+      "bootstrap_standard_error": 9.712607024236995e-05
+    },
+    {
+      "baseline": "sim-soft",
+      "gauc_difference": 0.0018561398718780194,
+      "ci95": [
+        0.0016596981422258741,
+        0.002040274755889797
+      ],
+      "bonferroni_ci98_75": [
+        0.0015925550143577707,
+        0.0020779442854516497
+      ],
+      "bootstrap_standard_error": 9.766256448587462e-05
+    }
+  ]
+}

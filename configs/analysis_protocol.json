@@ -1,0 +1,9 @@
+{
+  "locked_at": "2026-12-06 before group metric inspection",
+  "training_item_frequency": "All training target exposures, raw item IDs, both labels; bins 0, 1-4, 5-19, 20-99, 100-499, >=500",
+  "history_length": "Nonzero raw IDs in last 1000 positions before GSU; bins 0, 1-49, 50-199, 200-499, 500-999, 1000",
+  "group_metrics": ["AUC", "within-group global UID GAUC ties=0.5", "LogLoss", "samples", "total_users", "valid_users", "valid_user_fraction", "valid_impression_fraction"],
+  "comparisons": "MUSE versus each of the four fixed main baselines; all groups retained including empty groups and unfavorable results",
+  "bootstrap": {"unit": "all test users, paired across methods, with replacement", "replicates": 1000, "rng_seed": 20261206, "confidence": 0.95, "familywise_bonferroni_confidence": 0.9875, "scope": "overall GAUC differences, conditional on these fixed one-seed predictions"},
+  "excluded": ["test-set hyperparameter tuning", "new DIEN training", "L/K sensitivity", "additional training seeds", "original improvements"]
+}

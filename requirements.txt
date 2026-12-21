@@ -1,0 +1,7 @@
+# Install the matching CPU or CUDA build of PyTorch first.
+torch==2.8.0
+numpy==2.2.6
+pyarrow==22.0.0
+pandas==2.3.3
+requests==2.32.5
+psutil==7.1.2

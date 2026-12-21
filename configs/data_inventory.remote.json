@@ -1,0 +1,1386 @@
+{
+  "revision": "f185841b6e9612edd06f5112e06416f1bdf6c6d0",
+  "created_at": "2026-12-05T17:52:10+08:00",
+  "mode": "fixed_manifest_footer_inventory",
+  "splits": {
+    "train": {
+      "rows": 76015123,
+      "file_count": 161,
+      "shards": [
+        {
+          "path": "train/train-shard-000000.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000001.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000002.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000003.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000004.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000005.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000006.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000007.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000008.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000009.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000010.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000011.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000012.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000013.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000014.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000015.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000016.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000017.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000018.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000019.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000020.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000021.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000022.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000023.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000024.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000025.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000026.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000027.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000028.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000029.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000030.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000031.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000032.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000033.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000034.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000035.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000036.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000037.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000038.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000039.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000040.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000041.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000042.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000043.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000044.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000045.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000046.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000047.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000048.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000049.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000050.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000051.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000052.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000053.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000054.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000055.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000056.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000057.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000058.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000059.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000060.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000061.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000062.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000063.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000064.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000065.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000066.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000067.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000068.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000069.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000070.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000071.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000072.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000073.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000074.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000075.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000076.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000077.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000078.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000079.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000080.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "6def2ddf2ebc95e8f9c09e6e6f42e491c753a582aa0cf7a2b818f9d7cd2046cd"
+        },
+        {
+          "path": "train/train-shard-000081.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000082.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000083.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000084.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "train/train-shard-000085.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "ad9159b9e00c492b120299807f5d2361c48d41ce2a32c51f6e890e0b6ecb669c"
+        },
+        {
+          "path": "train/train-shard-000086.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "8449ca3ab676545965ef43d2b8a79bd07e9acd77be5b4f784b8682b378494577"
+        },
+        {
+          "path": "train/train-shard-000087.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "1e8549cf7e21b8a532ea489d5b31481a97b3629f65d9b086043dba872159ac78"
+        },
+        {
+          "path": "train/train-shard-000088.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "b23cf8cde424b616602203f3ee0d6991b86357cea8f7863c8c6d456c993ee4c6"
+        },
+        {
+          "path": "train/train-shard-000089.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "392d937283aa05a445353bec743c62943a1f5a73ff288dc45d8d1bb8c291edbd"
+        },
+        {
+          "path": "train/train-shard-000090.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "395fc73e88cc62ff2671c217e729edc584963741cd96ea6a82f2af4ad563d8c5"
+        },
+        {
+          "path": "train/train-shard-000091.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "f81bc455c65dc6f2c48142d070362fb6c847b476933e6c1514e5d768670cdc60"
+        },
+        {
+          "path": "train/train-shard-000092.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "48d5d403067d62660d1ecb73b126e63dad5ca4fe00b7b0e2b08415caf1f99218"
+        },
+        {
+          "path": "train/train-shard-000093.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "d23992beec6937f171aa32a0b8829815bb80768f0f16e5347762bb09d0b6c27e"
+        },
+        {
+          "path": "train/train-shard-000094.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "7dab7e7c889eb9444edc06538d3a9b9051dd12ddf0cae6bb9116c92ee2335397"
+        },
+        {
+          "path": "train/train-shard-000095.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "1f290e9e7750b5363ec04947a2f5381e7dcd35ac78dd236cd70bb6804f2e32b3"
+        },
+        {
+          "path": "train/train-shard-000096.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "7072f9a137cffc81e94a0ac4a0257f9d11ad64c1a10df0ad308e6b344c676a1c"
+        },
+        {
+          "path": "train/train-shard-000097.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "25b31e6d9868655c8ac266a9d3f796f9525c6a563af78754934b7c03068b4bba"
+        },
+        {
+          "path": "train/train-shard-000098.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a68c63fdc318481da58fff9fc3c9da6f680d2f0be9696eb6f8fd51766fbc1ba3"
+        },
+        {
+          "path": "train/train-shard-000099.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "3065990fec3c6df29894d6118c6fbf9cd0d45cb54a1c4536920612a7e228f4ba"
+        },
+        {
+          "path": "train/train-shard-000100.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "cce229c532eb07b6c30aa5118a76f92e394b89c6389e74b62423e78d83950701"
+        },
+        {
+          "path": "train/train-shard-000101.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "f099b381d30b58880031119625b22fc17e3654da3a0135e161e69c3364ab00d5"
+        },
+        {
+          "path": "train/train-shard-000102.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "3bcbe7505cf7cff9efbebad5e3762df5ce9a7935009e5576d0ff77ec49019eab"
+        },
+        {
+          "path": "train/train-shard-000103.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "77f72eb0829343e485784ac5ee4ea90b66f5e886535cc09b448162e8d0c6e1dc"
+        },
+        {
+          "path": "train/train-shard-000104.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "9efec9f15c4442415a2d5ac512ea95e9ad17f4a1805a29c775a79c8698e44371"
+        },
+        {
+          "path": "train/train-shard-000105.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "31d9f5d6309526684251add4f1e01df88f174ebe5e1c18bcda35c8b08f46f2a7"
+        },
+        {
+          "path": "train/train-shard-000106.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "59f71881ae517b2b4f06c2bf540ab2c7e037b8c665fa17a1ed30ff604153aedc"
+        },
+        {
+          "path": "train/train-shard-000107.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "446f187e3cd4a17c76cb1a687c04829f9cf1780b1c96ca334b744fa7c80776a7"
+        },
+        {
+          "path": "train/train-shard-000108.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a882c6cac84c592713992ff8e70b6f6882eb8b9c951bdc705d1d7e46f6b86906"
+        },
+        {
+          "path": "train/train-shard-000109.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "419496d21b6e288c533554eb21371a0af9b6418ef87c5e2bd8a331a70261821b"
+        },
+        {
+          "path": "train/train-shard-000110.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "ea58b52c7ca0ed5f185e8786d69d8746e0fd5702ea330bd610a9f8973127b427"
+        },
+        {
+          "path": "train/train-shard-000111.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "78c05a2a76ea7d12141f3b75bbb0dec3095b9370b19db00af704806abaaf03fb"
+        },
+        {
+          "path": "train/train-shard-000112.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a2e24ee87a75510fa2fa4be65d56933f4ecad964b0c9764f98e67ed1e4df3f55"
+        },
+        {
+          "path": "train/train-shard-000113.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "c71b0c570eb09ebb60dbccaf2aa1b1ca341e310d08e87619c81f11beada3e679"
+        },
+        {
+          "path": "train/train-shard-000114.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "dc35fd11147c9c1a7c4ff7c2b4f81eaf3bad3227dfa4c13dbcde7fd36f5497f9"
+        },
+        {
+          "path": "train/train-shard-000115.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "5cd0046dfbf88cd54c992b643518945b2d3c79d6609c15c4f7f1d0bb178ab47e"
+        },
+        {
+          "path": "train/train-shard-000116.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a13d63acf177e0c4212c8056b34b98d2b359eeab89da0a457cc51bf1737607d1"
+        },
+        {
+          "path": "train/train-shard-000117.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "455017edc01a461cefad4cf78fdeed71ccfd5763ec9a2613b067aa7d5991a7c3"
+        },
+        {
+          "path": "train/train-shard-000118.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "3750f6c1e9e0e4c700a94cf6fc45d4ffed6b529fb4aa0fcd77025d6ae83083fb"
+        },
+        {
+          "path": "train/train-shard-000119.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "465091768a89aed2e8563fa8c20c94ebec76d3378dffa215837ccd3071042fff"
+        },
+        {
+          "path": "train/train-shard-000120.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "9ed784792bc031bc8971a02b811659b6d12105a09de1155ca1b9b875302cf3e8"
+        },
+        {
+          "path": "train/train-shard-000121.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "0523ee368d98817e51e39d21f900858554ea0b717d0d764f227c842a8acaa65a"
+        },
+        {
+          "path": "train/train-shard-000122.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "2701c0b728e442a5b42dd5b79dc9a3b32e016aba20864ce0c4a16def3d9d82b8"
+        },
+        {
+          "path": "train/train-shard-000123.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "c7cf6f60407fc574fe39f35a2b35cb5b0815e979a921c9ceea0e4b72ac535777"
+        },
+        {
+          "path": "train/train-shard-000124.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "74cc99c7bd9912293a8f0f6e85f3023a910289472c08f8f4a84ad40c2fe15e5a"
+        },
+        {
+          "path": "train/train-shard-000125.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "d5ed061fa8139bc71ddc6e4e64c7039fd3e94a4388f2db659df48733b9bb74bc"
+        },
+        {
+          "path": "train/train-shard-000126.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "d1363abd1fa04700b197aecdc00f484615e404909c7b14d5bec763e948c770c3"
+        },
+        {
+          "path": "train/train-shard-000127.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "d2236480ca368e6e752baf4ddc00917f5f3a8eacdd3d946774b5a301110985e2"
+        },
+        {
+          "path": "train/train-shard-000128.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "97cf66227e37c76cce9aafb3ce1a29acea81b39fcc9420fb2328a9340295fded"
+        },
+        {
+          "path": "train/train-shard-000129.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "e17ecf56984d798c0e095748d3890c590f10a446133ccbf5d7b20245d5efdace"
+        },
+        {
+          "path": "train/train-shard-000130.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a692a5e182407c54371f55516f38a67518beb98db5ddc1bc2f78c12c204c8b32"
+        },
+        {
+          "path": "train/train-shard-000131.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "d54b1e75f8599540537588b8b60b70fef8ffcb2989e1e461052325eacd532994"
+        },
+        {
+          "path": "train/train-shard-000132.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "9b6f5fc9c0c60ecd26d954f7851621298e32d78b334fc0f75c971ec797547457"
+        },
+        {
+          "path": "train/train-shard-000133.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "6dad2a17c3cd23fd27b8b14bf38d1ead3bd7fc5e9ce907647d172cc21aa7ad55"
+        },
+        {
+          "path": "train/train-shard-000134.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "51c53a8af8ee4466880049ef26c26a9e2ecbcef2dbd658873d95cddfd08a52fb"
+        },
+        {
+          "path": "train/train-shard-000135.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "87b31f8aaed8762337c8bd0699de7052e443511bf04935a8a056e1b082cdb19f"
+        },
+        {
+          "path": "train/train-shard-000136.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "3d4f1f59fbbe53a1533c04e57db5e6647e6ed5a7f7afbad27b14031878f372fb"
+        },
+        {
+          "path": "train/train-shard-000137.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "6c94cf8b79dc588813ef74714bb008ca9ce87d272ada16c7c7cb5cd285a4f54f"
+        },
+        {
+          "path": "train/train-shard-000138.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "b30d8c3740a9c665d4c0cc897c981ce78af140942aa8ca854531f5f7a8fd6ef4"
+        },
+        {
+          "path": "train/train-shard-000139.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "08a8550411adc5bdc690577f19485de51c0bbed7ba7840867af224632c2731c1"
+        },
+        {
+          "path": "train/train-shard-000140.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "0e7160644c52bec7c286689223279eb4282103b1f74635cb985bb2fa8cdf78e7"
+        },
+        {
+          "path": "train/train-shard-000141.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "ea20a9d267e746c60b0197914f8e53a1c6725505f45ff591b3bccc87a5489189"
+        },
+        {
+          "path": "train/train-shard-000142.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "390131f5583d2f9bf7ea36872779bb0595d19cb191003244dc77e5e44b80f190"
+        },
+        {
+          "path": "train/train-shard-000143.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "5fcc5c3f53cdc5dec17bba25d75e753a58d63517dc0536e8c074e1ead06c6211"
+        },
+        {
+          "path": "train/train-shard-000144.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "27c61bcf82d54917968db9cd7a71f50b2429c8497b2dc70eb613e2f05607da6d"
+        },
+        {
+          "path": "train/train-shard-000145.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "b2fe57010b064cb68e77febf412b118d115cb7eac91ec51b4c55b785599660a9"
+        },
+        {
+          "path": "train/train-shard-000146.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "64f1b3b1e91a40e260678efb709bce9688cc3614e4f0de399f1de917b76c44b9"
+        },
+        {
+          "path": "train/train-shard-000147.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "530714c3c27d5cb255ccd8b715be0a60b4d11d559fc51bb1212650a85ea58a31"
+        },
+        {
+          "path": "train/train-shard-000148.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "24c8e9260b948883bf7e1b419b430b1d05baab3133b634656b953c2a880c3988"
+        },
+        {
+          "path": "train/train-shard-000149.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "ae651d05719f95b4327ecb6f7ca3b8b4f5be3a6573004fc33103954d2c19901f"
+        },
+        {
+          "path": "train/train-shard-000150.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "43e268235da3f6fcf4e8aceb5528cdd5ad98567168ada3902f5016e4f81276f2"
+        },
+        {
+          "path": "train/train-shard-000151.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "28ccf8e88e099d4c2e9b0a139edc21807d081c4c034b8b68c7186a8814e435bd"
+        },
+        {
+          "path": "train/train-shard-000152.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "fc1fb9122f7a12d50cff576cb8778b9adffc8aa6b2e0f615a455bd46f79617f6"
+        },
+        {
+          "path": "train/train-shard-000153.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "89693d0619939a3380b009a636957270ae7f4b3554c14c3622671b0b79df3f38"
+        },
+        {
+          "path": "train/train-shard-000154.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "95d057e3394f3a6ab3b035d67f04f67aee6bd42c2799688b1236eb400134758e"
+        },
+        {
+          "path": "train/train-shard-000155.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "e8429fb0b22df60a9af440b4625205ea8c517c0538487f98e4643b27d20e9fea"
+        },
+        {
+          "path": "train/train-shard-000156.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "68b7cb874412f66f9cc8eefab041c6190f11a909d59a5bc15348c2785bf7f76b"
+        },
+        {
+          "path": "train/train-shard-000157.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "1b957c6ca2706ca32b1a4db3043e35b072932803b3ef9c9403f04936821f6b8c"
+        },
+        {
+          "path": "train/train-shard-000158.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "f2bf1161ca9e223c5d9620d27c509458eb903851130da6fc2e05739997fdafae"
+        },
+        {
+          "path": "train/train-shard-000159.parquet",
+          "rows": 1890,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "3195179bd6340fdd4c9b90a350734fbc24d0c2d27c5965f60f71b895307613cf"
+        },
+        {
+          "path": "train/train-shard-000160.parquet",
+          "rows": 3,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "c551eddb1d19d426433d2b38ddc310fa8ea81359e12cd505dd48a9cc0b3916cc"
+        }
+      ]
+    },
+    "test": {
+      "rows": 22979465,
+      "file_count": 49,
+      "shards": [
+        {
+          "path": "test/test-shard-000000.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000001.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000002.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000003.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000004.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000005.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000006.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000007.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000008.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000009.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000010.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000011.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000012.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000013.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000014.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000015.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000016.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000017.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000018.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "local_sha256_verified"
+        },
+        {
+          "path": "test/test-shard-000019.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "685bf56e52c9ee65269b01f17e8c8984ae6f206fb76f7c27036bf32a6b5d9b0a"
+        },
+        {
+          "path": "test/test-shard-000020.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "b191b9138d7758d1e1cab07aa95bbd0b4de5544cde6964a8413191a7ffd7b399"
+        },
+        {
+          "path": "test/test-shard-000021.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "94650790bc67c64f6354e5aaa5a34f5585fb3e98e92cc0ca5836a060b74a8641"
+        },
+        {
+          "path": "test/test-shard-000022.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "f3afd0bc7cc43e382c4a0821d4d249f0f048e10ebc4f811fe6f915e8c3974842"
+        },
+        {
+          "path": "test/test-shard-000023.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "29f690948b877179d4c9d3d369c23cb7b13c1e287b78bda4db1bc5e96bfac39c"
+        },
+        {
+          "path": "test/test-shard-000024.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "138b445e99d2f854bcd76cdd8babc25928f00144d2fb63c12260ed4b4ad8ccad"
+        },
+        {
+          "path": "test/test-shard-000025.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "e1c229e769d97dfb5e2d4bfe40e4dc07c8614ba8bad6fff696f18f1f8d139167"
+        },
+        {
+          "path": "test/test-shard-000026.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "25daebc799770650f4d9d245bc731c51a644865871a6ae6f2d5a0bda06828994"
+        },
+        {
+          "path": "test/test-shard-000027.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "72d88d7cb9890452ff8dc4ca75594df5783fd3db7d1dd9b5d8baaec4753c0399"
+        },
+        {
+          "path": "test/test-shard-000028.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "410271539c8f7377035c705659f5009153a5e7110073197d5b4c3426e947553d"
+        },
+        {
+          "path": "test/test-shard-000029.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "bc09b24f4cab80ceeac1147c03dd8573ece7ce1dd8110142f99237fd54abda80"
+        },
+        {
+          "path": "test/test-shard-000030.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "ea886dd38a884e2073543f4d7faccba08e468a96b75c67062726841ece68e2b9"
+        },
+        {
+          "path": "test/test-shard-000031.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "289c32ee41a24678544637ffd90ef2a7ff016e0855afd4e1a35a16dc9d225299"
+        },
+        {
+          "path": "test/test-shard-000032.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "beb50376e164d697a4e3805cc2888814f8b3a4361d691e99a05203ebdb41c772"
+        },
+        {
+          "path": "test/test-shard-000033.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "6a6a229e3ed4852bbec07ae23d3fc4aaf0cfff997cf08823a868a71882953e99"
+        },
+        {
+          "path": "test/test-shard-000034.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "48a3c97ee33daadb41bf2e8cda4747012eab2f676155314766fdb54c6abf7e6e"
+        },
+        {
+          "path": "test/test-shard-000035.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "80cda7f8c5a85253c94c630c760100c0786fbd47949b01b23e940c27869510f8"
+        },
+        {
+          "path": "test/test-shard-000036.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "e0d11e681972bc12d1bda09a76113437dcc5177675e6a8508bd91c4d88fb33ba"
+        },
+        {
+          "path": "test/test-shard-000037.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "6fab2251079eafe44bbfe2b062062a9b45a8a4c9ebe59c0b90eded37af7e02aa"
+        },
+        {
+          "path": "test/test-shard-000038.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "694fc84bdbe785c01d8a375a44ca9585093eb08dee2d9ed18d4d7188bb3e335a"
+        },
+        {
+          "path": "test/test-shard-000039.parquet",
+          "rows": 500000,
+          "row_groups": 50,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "0494579ce335a3bb2429f7cf6ad1c1d7e2bc841b4b1357b5ce92da083780a207"
+        },
+        {
+          "path": "test/test-shard-000040.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "0b8d19101b72a22945d58a1f6823f97e4964559111e0c737bc2014f50cecdd37"
+        },
+        {
+          "path": "test/test-shard-000041.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "b7c11a897c36c82cbc6c9fc9d69093a77602162537f55a3aca029e5a22b27adf"
+        },
+        {
+          "path": "test/test-shard-000042.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "0094ada5de1fa14c8150a9ee45f0217566d83fb1faffbabfc9d7ae8e8fe5357a"
+        },
+        {
+          "path": "test/test-shard-000043.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a68e0a4cf2b11498818b4d9a614519cd47cda4630b62b5e863675659f428e958"
+        },
+        {
+          "path": "test/test-shard-000044.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "4c199bd543592461f8ad736d425056ccb13a7bbe7e985529ba70ee8473026881"
+        },
+        {
+          "path": "test/test-shard-000045.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "6b47fedc73fb943d3c6796c9d63f143f40508098d4b4192c582058bdd55d9974"
+        },
+        {
+          "path": "test/test-shard-000046.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "5c87efd27787b57e36d372f1b5ec83b5b26fe20253b576f2988c7ced726f8bfd"
+        },
+        {
+          "path": "test/test-shard-000047.parquet",
+          "rows": 372433,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "2033876b6b4e801b69f0d227f438e219b6dc9f1a08595cfb54ad06c73ab60d7d"
+        },
+        {
+          "path": "test/test-shard-000048.parquet",
+          "rows": 1,
+          "row_groups": 1,
+          "source": "pinned_https_range_footer",
+          "footer_sha256": "a7a186823ebfda4004b21e29a5423b678e8fa552f5f7d49107cced3bcbba86be"
+        }
+      ]
+    }
+  }
+}

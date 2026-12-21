@@ -1,0 +1,32 @@
+{
+  "scope": "main_comparison_and_long_esu",
+  "methods_in_priority_order": ["muse", "din", "sim-hard", "sim-soft", "dien"],
+  "seeds": [42],
+  "ablations": {
+    "seeds": [42, 43, 44],
+    "variants": ["sa_ta_simtier", "ta_simtier", "simtier_only", "sa_ta_only", "ta_only"]
+  },
+  "hyperparameter_search": false,
+  "original_improvements": false,
+  "shared_protocol": "configs/base.json",
+  "metrics": ["auc", "global_gauc", "logloss", "gpu_peak_allocated_bytes", "training_wall_seconds", "inference_samples_per_second"],
+  "inference_protocol": "Complete test split, micro batch 1000, end-to-end data loading + lookup/search + forward + score transfer + official metric accumulation + prediction writing; global metric sort is timed separately",
+  "sim_variant": "MUSE-paper enhanced ESU: shared SA-TA + SimTier; not an original-SIM replication",
+  "dien": {
+    "reference_repository": "mouna99/dien",
+    "reference_commit": "1f314d16aa1700ee02777e6163fb8ca94e3d2810",
+    "paper": "arxiv:1809.03672",
+    "history_length": 50,
+    "hidden_size": 32,
+    "attention_layers": [80, 40, 1],
+    "classifier_layers": [200, 80, 2],
+    "auxiliary_layers": [100, 50, 2],
+    "auxiliary_weight": 1.0,
+    "negative_sampling": "One observed item-category pair drawn with replacement from the positive training target population, preserving empirical frequency; reject the matching positive item; never use test data",
+    "reference_sha256": {
+      "script/model.py": "1b59f19f7ee41243bb4bdee9d65bcba2be61e6af309c60f1d514a53e491553be",
+      "script/utils.py": "50b00bea4be3f35e48a7b3e2ab6053e0f65932a4b37d79464f9ef728efcca8c0",
+      "script/data_iterator.py": "246403958d4f2d71674966a3aefd0cef6826b8f0671aeadb3e55c8d842b10fb8"
+    }
+  }
+}
