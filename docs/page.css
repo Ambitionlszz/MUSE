@@ -32,7 +32,7 @@ nav a[aria-current]:after {content:"";position:absolute;inset:auto 0 -1px;height
 .repo .icon:last-child {width:14px;margin-left:-4px}
 #menu {display:none}
 .hero {position:relative;isolation:isolate;text-align:center;min-height:512px;overflow:hidden}
-.art {position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1;user-select:none;pointer-events:none}
+.art,#flow {position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1;user-select:none;pointer-events:none}
 .lead {padding:62px 15px 162px}
 h1 {font-size:92px;line-height:1.12;font-weight:810}
 h1 em {font-style:normal;color:#07887d}
@@ -127,7 +127,7 @@ body.presenting main {padding-bottom:80px}
   @keyframes reveal {from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0)}}
 }
 @media(max-width:1150px){
-  .art {height:83%}
+  .art,#flow {height:83%}
   .bar {width:94%}
   .repo {padding-left:12px}
   .actions,nav {gap:15px}
@@ -140,7 +140,7 @@ body.presenting main {padding-bottom:80px}
   nav {display:none;position:absolute;top:100%;left:0;right:0;height:auto;padding:15px 6%;background:white;border-block:1px solid var(--line);box-shadow:0 15px 20px #0c273310}
   nav.open {display:block}
   nav a {height:44px}
-  .art {height:58%}
+  .art,#flow {height:58%}
   .highlights div {padding:0 10px}
   .highlights dd {font-size:29px}
   .highlights dt {font-size:13px}
@@ -160,7 +160,7 @@ body.presenting main {padding-bottom:80px}
   .hero {min-height:auto}
   h1 {font-size:58px}
   .lead {padding:44px 20px 155px}
-  .art {height:175px}
+  .art,#flow {height:175px}
   .subtitle {font-size:23px;margin-top:13px}
   .abstract {font-size:16px;max-width:455px}
   .cta {margin-top:23px;font-size:14px}
@@ -203,7 +203,7 @@ body.presenting main {padding-bottom:80px}
   .ticks div span:nth-child(even) {display:none}
   h1 {font-size:50px}
   [data-project=MUSE] h1 {font-size:62px}
-  .art {height:134px}
+  .art,#flow {height:134px}
   .lead {padding:39px 17px 132px}
   .cta {gap:8px}
   .cta a,.cta button {padding:0 12px}
@@ -222,4 +222,68 @@ body.presenting main {padding-bottom:80px}
   .switches button {padding:5px}
   .sources {gap:10px}
   .wrap:not(.highlights) {width:91%}
+}
+
+#flow {z-index:-1}
+.lead {position:relative}
+.figure-tools,figcaption,figcaption small,.figure-tools button,#lightbox form {
+  display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+.figure-tools {margin-top:24px}
+.selectors button {font-weight:570;font-size:14px;min-height:36px;padding:7px 14px;border-radius:5px}
+.selectors button[aria-pressed=true] {color:white;background:var(--accent)}
+figure {margin:25px 0 0}
+.source-art {position:relative;display:block;margin:auto;overflow:hidden;cursor:zoom-in;max-width:100%}
+.source-art img {display:block;width:100%;max-height:520px;object-fit:contain}
+[data-project=MiniOneRec] .source-art {width:min(100%,962px)}
+.spot {position:absolute;pointer-events:none;opacity:0;border:2px solid var(--accent);box-shadow:0 0 0 1600px #f7fafcd9;border-radius:6px}
+.spot.on {opacity:1}
+figcaption {align-items:start;border-top:1px solid var(--line);margin-top:24px;padding-top:19px}
+figcaption div {max-width:720px;line-height:1.68;color:var(--muted);min-height:82px}
+figcaption small {align-items:end;flex-direction:column;gap:9px;color:var(--accent);font-size:14px;flex-shrink:0}
+figcaption .icon {height:16px}
+#lightbox {border:0;border-radius:8px;width:94%;max-width:1700px;max-height:95dvh;padding:6px 16px 16px;color:var(--ink)}
+#lightbox::backdrop {background:#091b29d9}
+#lightbox form {justify-content:end;gap:4px}
+#lightbox.zoomed .zoom-toggle .icon:first-child,#lightbox:not(.zoomed) .zoom-toggle .icon:last-child {display:none}
+.scroll-art {overflow:auto;max-height:calc(95dvh - 75px)}
+.scroll-art img {width:100%;display:block;max-height:calc(95dvh - 75px);object-fit:contain;cursor:zoom-in}
+.zoomed .scroll-art img {width:max(1450px,165%);max-height:none;cursor:zoom-out}
+body:has(dialog[open]) {overflow:hidden}
+.presenting .figure-tools {margin-top:14px}
+.presenting figure {margin-top:12px}
+.presenting .source-art {max-width:100%}
+[data-project=MiniOneRec] .presenting .source-art {width:min(100%,max(540px,78vh))}
+.presenting figcaption {margin-top:12px;padding-top:12px}
+.presenting .chapter {padding-top:25px}
+.presenting .deck {position:fixed}
+@media(max-width:1170px) and (min-width:991px) {
+  nav {gap:12px}
+  .bar {font-size:13px}
+}
+@media(max-width:760px){
+  .figure-tools {gap:6px}
+  .selectors button {font-size:13px;padding-inline:8px}
+  .figure-tools .selectors {flex-wrap:wrap;justify-content:center}
+  .figure-tools .tool {flex-shrink:0;width:30px}
+  figcaption {display:block;font-size:15px}
+  figcaption small {flex-direction:row;margin-top:12px;flex-wrap:wrap}
+  .switches .selectors button {padding:5px}
+  .presenting .chapter {padding-top:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .spot {transition:opacity .25s,top .45s,left .45s,width .45s,height .45s}
+  .lead>* {animation:lift .72s cubic-bezier(.18,.76,.25,1) backwards}
+  .lead .subtitle {animation-delay:.07s}
+  .lead .abstract {animation-delay:.14s}
+  .lead .cta {animation-delay:.2s}
+  @keyframes lift {from {opacity:0;transform:translateY(18px)}}
+  .cta a,.cta button,.tool {transition:transform .25s,background-color .25s}
+  .cta a:hover,.cta button:hover,.tool:not(:disabled):hover {transform:translateY(-2px)}
+  .dv-track:after {animation:reveal .55s ease-out}
+  .dual .tracks>div+div i {animation:lift .45s ease-out}
+  #lightbox[open] {animation:lift .3s ease-out}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

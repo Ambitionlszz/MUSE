@@ -9,20 +9,23 @@
   <meta property="og:description" content="Which past clicks matter most? MUSE retrieves 50 relevant behaviors from a history of 1,000 using multimodal similarity.">
   <meta property="og:image" content="https://ambitionlszz.github.io/MUSE/media/preview.png">
   <link rel="icon" href="media/mark.png">
+
   <link rel="stylesheet" href="page.css">
   <link rel="stylesheet" href="demo.css">
   <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
   <script defer src="demo.js"></script>
   <script defer src="results.js"></script>
   <script defer src="page.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
 <header>
   <div class="bar">
     <a class="brand" href="#overview"><img src="media/mark.png" alt="" width="34" height="34">MUSE</a>
     <nav id="navigation"><a href="#overview"><span class="en">Overview</span><span class="zh">概览</span></a>
+      <a href="#framework"><span class="en">Framework</span><span class="zh">架构</span></a>
       <a href="#demo"><span class="en">Segments</span><span class="zh">分组分析</span></a>
-      <a href="#method"><span class="en">Method</span><span class="zh">方法</span></a>
+      <a href="#method"><span class="en">Training</span><span class="zh">全量训练</span></a>
       <a href="#results"><span class="en">Results</span><span class="zh">主实验</span></a>
       <a href="#detail"><span class="en">Ablations</span><span class="zh">消融</span></a>
       <a href="#resources"><span class="en">Resources</span><span class="zh">资料</span></a></nav>
@@ -37,12 +40,13 @@
   <section id="overview">
     <div class="hero">
       <img class="art" src="media/cover.webp" alt="" fetchpriority="high">
+      <canvas id="flow" aria-hidden="true"></canvas>
       <div class="lead">
         <h1>MUSE</h1>
         <p class="subtitle"><span class="en">Multimodal retrieval for long user histories</span><span class="zh">多模态长序列点击率预估</span></p>
         <p class="abstract"><span class="en">Which past clicks matter most? MUSE retrieves 50 relevant behaviors from a history of 1,000 using multimodal similarity.</span><span class="zh">面对 1,000 条历史行为，哪些最有助于预测下一次点击？MUSE 用多模态相似度选出最相关的 50 条。</span></p>
         <div class="cta">
-          <a href="#demo"><span class="en">Explore segments</span><span class="zh">查看分组结果</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+          <a href="#demo"><span class="en">Explore cohorts</span><span class="zh">查看分组结果</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
           <button id="present"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"/><path d="M12 17v4"/><path d="M8 21h8"/><rect x="2" y="3" width="20" height="14" rx="2"/></svg><span class="en">Present</span><span class="zh">演示模式</span></button>
         </div>
       </div>
@@ -54,9 +58,25 @@
       <div><dt><span class="en">Unseen-item GAUC vs. SIM-Hard</span><span class="zh">零曝光组相对 SIM-Hard 的 GAUC 增量</span></dt><dd>+0.00635</dd></div>
     </dl>
   </section>
+  <section id="framework" class="chapter">
+    <div class="wrap">
+      <div class="index">01 <i></i> <span class="en">Framework</span><span class="zh">架构</span></div>
+      <h2><span class="en">From 1,000 behaviors to a click score</span><span class="zh">从 1,000 条行为到点击概率</span></h2>
+      <div class="figure-tools"><div class="selectors"><button aria-pressed="true" data-region="0"><span class="en">Overview</span><span class="zh">全图</span></button><button aria-pressed="false" data-region="1"><span class="en">SCL</span><span class="zh">SCL 表征</span></button><button aria-pressed="false" data-region="2"><span class="en">GSU</span><span class="zh">GSU 检索</span></button><button aria-pressed="false" data-region="3"><span class="en">ESU</span><span class="zh">ESU 精排</span></button></div>
+        <button class="tool zoom" title="Zoom" aria-label="Zoom"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></svg></button></div>
+      <figure>
+        <button class="source-art" aria-label="Zoom"><img src="media/framework.jpg" alt="MUSE SCL, GSU and ESU"><span class="spot" hidden></span></button>
+        <figcaption>
+          <div aria-live="polite"><p ><span class="en">MUSE uses content to retrieve related purchases and interactions, then combines their similarity distribution with target attention.</span><span class="zh">先从长期历史中找出与目标商品相关的行为，再把相似度分布和逐条注意力结合起来，预测点击概率。</span></p><p hidden><span class="en">Semantic-aware contrastive learning aligns text and images. The reproduction loads frozen int8 item vectors in blocks.</span><span class="zh">语义感知对比学习对齐图像和文本。全量复现分块加载冻结的 int8 商品向量。</span></p><p hidden><span class="en">Cosine similarity selects the 50 closest behaviors from up to 1,000. A separate branch retains the most recent 50 interactions.</span><span class="zh">对至多 1,000 条历史行为计算余弦相似度，检索最相关的 50 条。短期分支另外保留最近 50 条行为。</span></p><p hidden><span class="en">SimTier counts similarity levels. Semantic-aware target attention weighs individual events. The encoder experiment isolates these two signals.</span><span class="zh">SimTier 统计相似度分布，SA-TA 为每条行为分配权重。后面的编码器消融会拆开这两种信号。</span></p></div>
+          <small><a href="https://arxiv.org/pdf/2512.07216#page=2"><span class="en">MUSE · Fig. 1</span><span class="zh">MUSE 论文 · 图 1</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a href="https://github.com/alimama-tech/MUSE/blob/main/assets/overview.jpg"><span class="en">Original image</span><span class="zh">原始图片</span></a></small>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
   <section id="demo" class="chapter">
     <div class="wrap">
-      <div class="index">01 <i></i> <span class="en">Segments</span><span class="zh">分组分析</span></div>
+      <div class="index">02 <i></i> <span class="en">Segments</span><span class="zh">分组分析</span></div>
       <h2><span class="en">When does content matter most?</span><span class="zh">内容相似度在哪些场景最有用？</span></h2>
       <p class="intro"><span class="en">Among 602,761 test impressions for items with zero training exposures, MUSE raises GAUC from 0.58126 to 0.58761 over SIM-Hard. For frequently seen items the gap reverses.</span><span class="zh">测试集中有 602,761 次曝光对应训练时未曝光的商品。相比 SIM-Hard，MUSE 将这一组的 GAUC 从 0.58126 提升到 0.58761。在高曝光组，SIM-Hard 则略占优势。</span></p>
       <div id="demo-viz"></div>
@@ -65,24 +85,24 @@
   </section>
   <section id="method" class="chapter">
     <div class="wrap">
-      <div class="index">02 <i></i> <span class="en">Method</span><span class="zh">方法</span></div>
-      <h2><span class="en">From a long history to a click prediction</span><span class="zh">从长期兴趣到一次点击预测</span></h2>
-      <p class="intro"><span class="en">An old interaction may tell us more about a target item than the latest click. MUSE searches the full history for semantic matches and processes recent behavior in a separate branch.</span><span class="zh">比起最近的一次点击，更久以前的行为有时反而更能说明用户的兴趣。MUSE 在长序列里检索语义相关的行为，同时保留独立的短期兴趣分支。</span></p>
+      <div class="index">03 <i></i> <span class="en">Training</span><span class="zh">全量训练</span></div>
+      <h2><span class="en">Training on 76 million impressions</span><span class="zh">如何在一张卡上训练 7,601 万条样本？</span></h2>
+      <p class="intro"><span class="en">The training loop streams verified shards and checkpoints at optimizer boundaries. Each comparison covers the full split in the same order.</span><span class="zh">按固定顺序流式读取已校验的分片，在优化器更新边界保存断点。五种方法都完整遍历相同的训练集。</span></p>
       <div class="steps">
       <article>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>
-        <h3><a href="https://github.com/Ambitionlszz/MUSE/blob/main/muse_repro/model.py"><span class="en">Retrieve 50 behaviors</span><span class="zh">从 1,000 条行为中检索 50 条</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
-        <p><span class="en">The general search unit compares frozen int8 multimodal embeddings by cosine similarity, keeping the 50 closest behaviors to the target.</span><span class="zh">粗搜索单元使用冻结的 int8 多模态向量，按余弦相似度从至多 1,000 条行为中选出与目标最相关的 50 条。</span></p>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+        <h3><a href="https://github.com/Ambitionlszz/MUSE/blob/main/muse_repro/data.py"><span class="en">210 Parquet shards</span><span class="zh">210 个 Parquet 分片</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
+        <p><span class="en">Read 161 training and 49 test shards in small batches. Memory-mapped tables keep the frozen int8 vectors out of large temporary copies.</span><span class="zh">按批读取 161 个训练分片、49 个测试分片。只读映射特征表，分块加载冻结的 int8 向量。</span></p>
       </article>
       <article>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-        <h3><a href="https://github.com/Ambitionlszz/MUSE/blob/main/muse_repro/ablation.py"><span class="en">Count similarity levels</span><span class="zh">统计相似度分布</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
-        <p><span class="en">SimTier builds a histogram of the retrieved scores. It distinguishes a single strong match from a sustained interest across many items.</span><span class="zh">SimTier 将检索得分汇总为直方图，区分一次高相似度的偶然行为和多次相关行为体现的长期兴趣。</span></p>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+        <h3><a href="https://github.com/Ambitionlszz/MUSE/blob/main/muse_repro/run.py"><span class="en">8,000 per update</span><span class="zh">每步 8,000 条</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
+        <p><span class="en">Accumulate eight microbatches of 1,000. Normalize the last update by its actual size so every training row contributes.</span><span class="zh">每个微批 1,000 条，累积八次更新。尾批按实际样本量归一化，完整训练共更新 9,502 步。</span></p>
       </article>
       <article>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
-        <h3><a href="https://github.com/Ambitionlszz/MUSE/blob/main/vendor/MUSE/model/muse.py"><span class="en">Weight individual matches</span><span class="zh">为每条行为分配权重</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
-        <p><span class="en">Semantic-aware target attention uses content similarity to guide ID-based attention. The ranker combines these signals with the 50 most recent behaviors.</span><span class="zh">语义感知目标注意力（SA-TA）用内容相似度引导 ID 注意力。排序模型再融合这些信号和最近 50 条行为，预测点击率。</span></p>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+        <h3><a href="https://github.com/Ambitionlszz/MUSE/blob/main/muse_repro/model.py"><span class="en">13.45 GiB peak</span><span class="zh">显存分配峰值 13.45 GiB</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
+        <p><span class="en">One MUSE epoch took 2.49 hours including checkpoint writes. The evaluation pipeline processed 12,894 impressions per second.</span><span class="zh">一轮 MUSE 训练耗时 2.49 小时，包含断点写入。含数据加载和指标计算的评测吞吐为每秒 12,894 条。</span></p>
       </article>
     </div>
 
@@ -90,18 +110,18 @@
   </section>
   <section id="results" class="chapter">
     <div class="wrap">
-      <div class="index">03 <i></i> <span class="en">Results</span><span class="zh">主实验</span></div>
+      <div class="index">04 <i></i> <span class="en">Results</span><span class="zh">主实验</span></div>
       <h2><span class="en">Five models on the full TAOBAO-MM split</span><span class="zh">五种模型，全量 TAOBAO-MM 对照</span></h2>
       <p class="intro"><span class="en">MUSE leads all five methods on global GAUC, AUC and log loss. Compared with SIM-Hard, global GAUC improves by 0.00109, with a paired 95% interval of [0.00089, 0.00128].</span><span class="zh">MUSE 在全局 GAUC、AUC 和 LogLoss 上均取得五种方法中的最优结果。相较 SIM-Hard，全局 GAUC 提高 0.00109，用户配对 95% 区间为 [0.00089, 0.00128]。</span></p>
       <div id="benchmark" class="plot"></div>
     <p class="caption"><span class="en">Seed 42, one epoch, effective batch size 8,000. Global GAUC groups impressions by user across the full test split, with half credit for ties. Batch-local GAUC is 0.61473 for MUSE.</span><span class="zh">种子 42，训练一轮，有效批量 8,000。全局 GAUC 在整个测试集按用户聚合，平分计 0.5。另按批内口径统计，MUSE 的 GAUC 为 0.61473。</span></p>
-    <details><summary><span class="en">Training at full scale</span><span class="zh">全量训练的工程实现</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p><span class="en">Streaming verified Parquet shards and accumulating eight microbatches kept peak GPU allocation at 13.45 GiB for MUSE. One epoch took 2.49 hours, including checkpoints.</span><span class="zh">逐批读取已校验的 Parquet 分片，每八个微批更新一次。MUSE 的显存分配峰值为 13.45 GiB，含断点保存的一轮训练用时 2.49 小时。</span> <a href="results/benchmark.csv">benchmark.csv</a></p></details>
+
       <div class="sources"><a href="results/benchmark.csv" download><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> <span class="en">Source data</span><span class="zh">原始汇总数据</span></a><a href="https://github.com/Ambitionlszz/MUSE/blob/main/muse_repro/metrics.py"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg> <span class="en">Implementation</span><span class="zh">实现代码</span></a></div>
     </div>
   </section>
   <section id="detail" class="chapter">
     <div class="wrap">
-      <div class="index">04 <i></i> <span class="en">Ablations</span><span class="zh">消融</span></div>
+      <div class="index">05 <i></i> <span class="en">Ablations</span><span class="zh">消融</span></div>
       <h2><span class="en">What does the encoder add?</span><span class="zh">长序列编码器贡献了什么？</span></h2>
       <p class="intro"><span class="en">Adding SimTier to standard target attention raises GAUC from 0.60796 to 0.61485. SimTier alone gives the highest GAUC here, while target attention plus SimTier leads on AUC.</span><span class="zh">在标准目标注意力上加入 SimTier，全局 GAUC 从 0.60796 提升到 0.61485。单独使用 SimTier 时 GAUC 最高，标准目标注意力配合 SimTier 时 AUC 最高。</span></p>
       <div id="ablation" class="plot"></div><p class="caption"><span class="en">The retrieval and short-history branches stay fixed. Only the long-history encoder changes. Five variants, seed 42.</span><span class="zh">固定检索模块和短序列分支，只改变长序列编码器。五种组合均使用种子 42。</span></p>
@@ -110,7 +130,7 @@
   </section>
   <section id="resources" class="chapter">
     <div class="wrap">
-      <div class="index">05 <i></i> <span class="en">Resources</span><span class="zh">资料</span></div>
+      <div class="index">06 <i></i> <span class="en">Resources</span><span class="zh">资料</span></div>
       <h2><span class="en">Code and references</span><span class="zh">代码与资料</span></h2>
       <p class="intro"><span class="en">Built on alimama-tech/MUSE. This reproduction adds a common evaluation pipeline, a PyTorch DIEN adaptation, controlled encoder experiments and paired user analysis.</span><span class="zh">基于 alimama-tech/MUSE 复现。项目新增统一评测流程、PyTorch 版 DIEN、编码器消融和按用户配对的分析。</span></p>
       <div class="links">
@@ -132,5 +152,6 @@
 <div class="deck" hidden>
  <button class="tool" id="prev" aria-label="Previous" title="Previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><output id="number"></output><button class="tool" id="next" aria-label="Next" title="Next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button class="tool" id="close" aria-label="End presentation" title="End presentation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
 </div>
+<dialog id="lightbox" aria-label="MUSE"><form method="dialog"><button type="button" class="tool zoom-toggle" title="Zoom"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><button class="tool dismiss" title="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form><div class="scroll-art"><img alt="MUSE" src="media/framework.jpg"></div></dialog>
 </body>
 </html>

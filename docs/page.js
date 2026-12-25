@@ -108,8 +108,18 @@
     });
   }
   function slide(index) {
+    const previous = current;
     current = Math.max(0, Math.min(index,sections.length-1));
     sections.forEach((s,i) => s.hidden = i !== current);
+    const active = sections[current];
+    const direction = Math.sign(current-previous) || 1;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      active.getAnimations().forEach(a => a.cancel());
+      active.animate([
+        {opacity:.15, transform:'translateX('+(direction*48)+'px)', clipPath:direction>0?'inset(0 88% 0 0)':'inset(0 0 0 88%)'},
+        {opacity:1, transform:'translateX(0)',clipPath:'inset(0)'}
+      ], {duration:520, easing:'cubic-bezier(.16,.8,.2,1)'});
+    }
     $('#prev').disabled = !current;
     $('#next').disabled = current === sections.length-1;
     $('#number').textContent = (current+1)+' / '+sections.length;
@@ -141,6 +151,7 @@
     }
   });
   window.addEventListener('keydown', e => {
+    if ($('#lightbox').open) return;
     if (e.key === 'Escape') {
       if (menu.getAttribute('aria-expanded') === 'true') setMenu(false);
       else if (!deck.hidden) end();
@@ -149,6 +160,16 @@
     if (deck.hidden || e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') slide(current+1);
     if (e.key === 'ArrowLeft') slide(current-1);
+  });
+  let swipe;
+  document.querySelector('main').addEventListener('touchstart', e=>{
+    swipe = deck.hidden || e.touches.length!==1 || e.target.closest('button,a,.plot-area,select,input') ? null : e.touches[0];
+  },{passive:true});
+  document.querySelector('main').addEventListener('touchend', e=>{
+    if(!swipe || deck.hidden) return;
+    const dx=e.changedTouches[0].clientX-swipe.clientX, dy=e.changedTouches[0].clientY-swipe.clientY;
+    if (Math.abs(dx)>65 && Math.abs(dx)>2*Math.abs(dy)) slide(current-Math.sign(dx));
+    swipe=null;
   });
   window.addEventListener('scroll', updateNav, {passive:true});
   window.addEventListener('resize', updateNav);
