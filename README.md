@@ -1,5 +1,7 @@
 # MUSE | Multimodal retrieval for long user histories
 
+[Interactive project page](https://ambitionlszz.github.io/MUSE/) · [中文项目主页](https://ambitionlszz.github.io/MUSE/?lang=zh)
+
 MUSE predicts clicks by searching up to **1,000 past behaviors** for the **50** most similar to a target item. Its multimodal retrieval works particularly well for items with zero training exposures, improving user-level ranking by **+0.00635 GAUC** over SIM-Hard.
 
 This repository runs five click-through rate models on the full public TAOBAO-MM split, compares five long-history encoders, and traces the ranking gains back to item frequency and history length.

@@ -1,0 +1,330 @@
+#demo-viz {
+  --dv-teal: #136e78;
+  --dv-step: 46px;
+  --dv-rule: var(--line, #dbe2e6);
+  --dv-text: var(--ink, #152127);
+  --dv-secondary: var(--muted, #556168);
+  --dv-red: var(--accent, #b73c22);
+  --dv-numbers: var(--mono, ui-monospace, monospace);
+  container: demo-viz / inline-size;
+  color: var(--dv-text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  text-align: left;
+}
+
+#demo-viz, #demo-viz * {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+#demo-viz [data-sign="positive"] {
+  --dv-color: var(--dv-red);
+  --dv-tint: var(--soft, #fff0ea);
+}
+
+#demo-viz [data-sign="negative"] {
+  --dv-color: var(--dv-teal);
+  --dv-tint: #eaf6f6;
+}
+
+#demo-viz :is(.dv-tools, .dv-modes, .dv-formula, .dv-summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#demo-viz .dv-modes {
+  border: 1px solid var(--dv-rule);
+  border-radius: 6px;
+  padding: 3px;
+  gap: 3px;
+}
+
+#demo-viz label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+#demo-viz input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+#demo-viz .dv-modes label {
+  flex: 1 0 auto;
+}
+
+#demo-viz .dv-modes span {
+  display: block;
+  padding: 8px 16px;
+  text-align: center;
+  border-radius: 4px;
+  color: var(--dv-secondary);
+  font-weight: 600;
+}
+
+#demo-viz .dv-modes input:checked + span {
+  color: var(--dv-red);
+  background: var(--soft, #fff0ea);
+}
+
+#demo-viz .dv-formula {
+  font-weight: 500;
+}
+
+#demo-viz select {
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--dv-rule);
+  border-radius: 5px;
+  color: var(--dv-text);
+  background-color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+#demo-viz input:focus-visible + span,
+#demo-viz select:focus-visible {
+  outline: 2px solid var(--dv-text);
+  outline-offset: 1px;
+}
+
+#demo-viz .dv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31%;
+  gap: 3%;
+  margin-top: 24px;
+}
+
+#demo-viz :is(.dv-axis, .dv-row) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
+  gap: 22px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+#demo-viz .dv-axis {
+  height: 34px;
+  font-size: 13px;
+  color: var(--dv-secondary);
+}
+
+#demo-viz .dv-ticks {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  font-family: var(--dv-numbers);
+  pointer-events: none;
+}
+
+#demo-viz .dv-ticks > span {
+  position: absolute;
+  top: 7px;
+  transform: translateX(-50%);
+}
+
+#demo-viz .dv-ticks > span::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 50%;
+  height: calc(6 * var(--dv-step));
+  border-left: 1px solid var(--dv-rule);
+}
+
+#demo-viz .dv-ticks .dv-zero {
+  color: var(--dv-text);
+  font-weight: 600;
+}
+
+#demo-viz .dv-ticks .dv-zero::after {
+  border-color: var(--dv-secondary);
+}
+
+#demo-viz .dv-choice {
+  display: block;
+}
+
+#demo-viz .dv-row {
+  height: var(--dv-step);
+  font-weight: 500;
+}
+
+#demo-viz .dv-choice input:checked + span {
+  background: var(--dv-tint);
+  box-shadow: inset 3px 0 var(--dv-color);
+  font-weight: 650;
+}
+
+#demo-viz .dv-track {
+  position: relative;
+  z-index: 2;
+  height: 16px;
+}
+
+#demo-viz .dv-track::after {
+  content: "";
+  position: absolute;
+  left: var(--dv-start);
+  width: max(2px, var(--dv-size));
+  height: 100%;
+  background: var(--dv-color);
+  border-radius: 0 2px 2px 0;
+}
+
+#demo-viz [data-sign="negative"] .dv-track::after {
+  left: auto;
+  right: calc(100% - var(--dv-start) - var(--dv-size));
+  border-radius: 2px 0 0 2px;
+}
+
+#demo-viz .dv-axis > :last-child,
+#demo-viz .dv-delta {
+  text-align: right;
+}
+
+#demo-viz .dv-delta {
+  font: 600 14px/1.4 var(--dv-numbers);
+  color: var(--dv-color);
+}
+
+#demo-viz .dv-detail {
+  display: grid;
+  align-content: space-between;
+  padding: 4px 0 4px 10%;
+  border-left: 1px solid var(--dv-rule);
+}
+
+#demo-viz .dv-summary {
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+#demo-viz .dv-summary .dv-delta {
+  font-size: 18px;
+}
+
+#demo-viz dl {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 1fr auto;
+  gap: 14px 8px;
+  margin: 0;
+}
+
+#demo-viz :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+#demo-viz dt {
+  color: var(--dv-secondary);
+  font-weight: 400;
+}
+
+#demo-viz dd {
+  text-align: right;
+  font: 500 14px/1.45 var(--dv-numbers);
+}
+
+#demo-viz .dv-scores {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--dv-rule);
+}
+
+#demo-viz .dv-scores dd {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  #demo-viz label:hover input:not(:checked) + span {
+    background: #f3f6f7;
+  }
+
+  #demo-viz select:hover {
+    border-color: var(--dv-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #demo-viz input + span {
+    transition: background-color 120ms ease;
+  }
+}
+
+@container demo-viz (max-width: 859px) {
+  #demo-viz .dv-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #demo-viz .dv-detail {
+    grid-template-columns: 1fr 1fr;
+    gap: 6%;
+    border-left: none;
+    border-top: 1px solid var(--dv-rule);
+    padding: 20px 0 0;
+  }
+
+  #demo-viz .dv-scores {
+    border: none;
+    padding: 0;
+  }
+}
+
+@container demo-viz (max-width: 595px) {
+  #demo-viz .dv-tools {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  #demo-viz .dv-modes span {
+    padding: 9px 4px;
+  }
+
+  #demo-viz .dv-body {
+    margin-top: 12px;
+  }
+
+  #demo-viz .dv-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #demo-viz .dv-scores {
+    border-bottom: 1px solid var(--dv-rule);
+    padding-bottom: 16px;
+  }
+
+  #demo-viz dl {
+    row-gap: 9px;
+  }
+
+  #demo-viz :is(.dv-axis, .dv-row) {
+    grid-template-columns: 82px minmax(0, 1fr) 88px;
+    gap: 8px;
+    padding: 0 7px;
+    font-size: 13px;
+  }
+
+  #demo-viz .dv-row .dv-delta {
+    font-size: 13px;
+  }
+
+  #demo-viz .dv-ticks > span:not(.dv-zero) {
+    color: transparent;
+  }
+}
