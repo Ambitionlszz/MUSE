@@ -64,7 +64,7 @@
   plot($('#benchmark'), scores.rows, false);
   plot($('#ablation'), mini ? scores.detail.slice().reverse() : scores.detail, mini);
 
-  const sections = [...document.querySelectorAll('main section')];
+  const sections = [...document.querySelectorAll('main > section')];
   const links = [...document.querySelectorAll('nav a')];
   const deck = $('.deck');
   const menu = $('#menu');
@@ -96,12 +96,33 @@
   };
 
   let current = 0;
+  const wide = $('#wide');
+  const reading = $('#reading');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let transition;
+  function updateWide() {
+    wide.hidden = !document.fullscreenEnabled;
+    wide.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+    wide.title = document.fullscreenElement ? t('Exit fullscreen','退出全屏') : t('Fullscreen','全屏');
+    wide.setAttribute('aria-label',wide.title);
+  }
+  wide.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await root.requestFullscreen();
+    } catch { wide.hidden = true; }
+  };
+  updateWide();
+  document.addEventListener('fullscreenchange',updateWide);
+  window.addEventListener('project-language',updateWide);
   function updateNav() {
     if (deck.hidden) {
       const top = $('header').offsetHeight + 60;
       current = sections.reduce((n,s,i) => s.getBoundingClientRect().top <= top ? i : n,0);
       if (scrollY + innerHeight >= document.body.scrollHeight - 3) current = sections.length-1;
     }
+    const ratio = deck.hidden ? scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight) : (current+1)/sections.length;
+    reading.style.transform = 'scaleX('+Math.min(1,Math.max(0,ratio))+')';
     links.forEach((a,i) => {
       if (i===current) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -109,24 +130,31 @@
   }
   function slide(index) {
     const previous = current;
-    current = Math.max(0, Math.min(index,sections.length-1));
-    sections.forEach((s,i) => s.hidden = i !== current);
-    const active = sections[current];
-    const direction = Math.sign(current-previous) || 1;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      active.getAnimations().forEach(a => a.cancel());
-      active.animate([
-        {opacity:.15, transform:'translateX('+(direction*48)+'px)', clipPath:direction>0?'inset(0 88% 0 0)':'inset(0 0 0 88%)'},
-        {opacity:1, transform:'translateX(0)',clipPath:'inset(0)'}
-      ], {duration:520, easing:'cubic-bezier(.16,.8,.2,1)'});
+    current = Math.max(0,Math.min(index,sections.length-1));
+    const forward = current >= previous;
+    const apply = () => {
+      sections.forEach((s,i) => s.hidden = !deck.hidden && i !== current);
+      $('main').scrollTop = 0;
+      window.scrollTo({top:0,behavior:'instant'});
+      $('#prev').disabled = !current;
+      $('#next').disabled = current===sections.length-1;
+      $('#number').textContent = (current+1)+' / '+sections.length;
+      updateNav();
+    };
+    transition?.skipTransition();
+    if (reduced.matches || previous===current) return apply();
+    root.classList.toggle('backwards',!forward);
+    if (document.startViewTransition) {
+      transition = document.startViewTransition(apply);
+    } else {
+      apply();
+      sections[current].animate([{opacity:0,transform:'translateX('+(forward?40:-40)+'px)'},{opacity:1,transform:'none'}],
+        {duration:410,easing:'cubic-bezier(.15,.75,.25,1)'});
     }
-    $('#prev').disabled = !current;
-    $('#next').disabled = current === sections.length-1;
-    $('#number').textContent = (current+1)+' / '+sections.length;
-    window.scrollTo({top:0, behavior:'instant'});
-    updateNav();
   }
   function end() {
+    transition?.skipTransition();
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
     deck.hidden = true;
     document.body.classList.remove('presenting');
     sections.forEach(s => s.hidden = false);
@@ -151,15 +179,15 @@
     }
   });
   window.addEventListener('keydown', e => {
-    if ($('#lightbox').open) return;
+    if ($('#lightbox').open || e.defaultPrevented) return;
     if (e.key === 'Escape') {
       if (menu.getAttribute('aria-expanded') === 'true') setMenu(false);
       else if (!deck.hidden) end();
       return;
     }
     if (deck.hidden || e.target.matches('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') slide(current+1);
-    if (e.key === 'ArrowLeft') slide(current-1);
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); slide(current+1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); slide(current-1); }
   });
   let swipe;
   document.querySelector('main').addEventListener('touchstart', e=>{
@@ -171,6 +199,7 @@
     if (Math.abs(dx)>65 && Math.abs(dx)>2*Math.abs(dy)) slide(current-Math.sign(dx));
     swipe=null;
   });
+  document.addEventListener('toggle',updateNav,true);
   window.addEventListener('scroll', updateNav, {passive:true});
   window.addEventListener('resize', updateNav);
   updateNav();

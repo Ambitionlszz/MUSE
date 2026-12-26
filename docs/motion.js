@@ -5,7 +5,7 @@
   const art = $('.source-art');
   const box = $('#lightbox');
   const steps = [...document.querySelectorAll('[data-region]')];
-  const captions = document.querySelectorAll('figcaption p');
+  const captions = document.querySelectorAll('#framework figcaption p');
   const mask = $('.spot');
   // Relative coordinates in each upstream framework image.
   const areas = mini ? [[0,0,100,100],[1,6,37,28],[1,34,51,56],[54,6,45,84]]
@@ -65,7 +65,16 @@
   const particles=Array.from({length:108},(_,j)=>({
     band:j%3,x:j*439%1440,y:Math.sin(j*27)*18,speed:52+j%17*3,size:1.8+j%7*.65
   }));
-  let raf,last=0;
+  let raf,last=0,elapsed=0,paused=false;
+  const freeze = $('#freeze');
+  const pointer = {x:-1000,y:0};
+  $('.hero').addEventListener('pointermove',e=>{
+    const r=canvas.getBoundingClientRect();
+    pointer.x=(e.clientX-r.left)*1440/r.width;
+    pointer.y=(e.clientY-r.top)*520/r.height;
+  });
+  $('.hero').addEventListener('pointerleave',()=>pointer.x=-1000);
+  freeze.addEventListener('click',()=>{paused=!paused;play()});
   new ResizeObserver(()=>{
     const ratio=Math.min(devicePixelRatio,2);
     canvas.width=canvas.clientWidth*ratio;
@@ -73,14 +82,19 @@
     ctx.setTransform(canvas.width/1440,0,0,canvas.height/520,0,0);
     play();
   }).observe(canvas);
-  function paint(time) {
+  function paint(now) {
     raf=requestAnimationFrame(paint);
-    if (time-last<32) return;
-    last=time;
+    if (now-last<24) return;
+    elapsed+=Math.min(45,now-last);
+    last=now;
+    const time=elapsed;
     ctx.clearRect(0,0,1440,520);
     for (const p of particles) {
       const x=(p.x+time*p.speed/1000)%1440;
-      const y=height(x,tracks[p.band])+p.y;
+      let y=height(x,tracks[p.band])+p.y;
+      const dist=Math.hypot(x-pointer.x,y-pointer.y);
+      if(dist<160) y+=(pointer.y-y)*.4*(1-dist/160);
+      y+=Math.sin(time*.0016+x*.008+p.band*1.5)*5;
       ctx.globalAlpha=.55+.37*Math.sin(time*.002+p.x);
       ctx.fillStyle=ctx.strokeStyle=palette[p.band];
       if(mini) ctx.fillRect(x,y,p.size,p.size);
@@ -95,7 +109,12 @@
     }
   }
   function play() {
+    const zh=document.documentElement.lang.startsWith('zh');
+    freeze.title=paused?(zh?'播放动效':'Play motion'):(zh?'暂停动效':'Pause motion');
+    freeze.setAttribute('aria-label',freeze.title);
+    freeze.setAttribute('aria-pressed',String(paused));
     cancelAnimationFrame(raf);
+    if (paused) return;
     const {top,bottom}=canvas.getBoundingClientRect();
     if (bottom>0 && top<innerHeight && !document.hidden && !matchMedia(reduced.media).matches) {
       raf=requestAnimationFrame(paint);
@@ -109,13 +128,15 @@
   document.addEventListener('visibilitychange',play);
 
   const observer=new IntersectionObserver(entries=>{
-    for(const e of entries) if(e.isIntersecting) {
-      observer.unobserve(e.target);
+    for(const {isIntersecting,target} of entries) if(isIntersecting) {
+      observer.unobserve(target);
       if(!reduced.matches && !document.body.classList.contains('presenting')) {
-        e.target.animate([{opacity:.25,transform:'translateY(22px)'},{opacity:1,transform:'none'}],
-          {duration:580,easing:'cubic-bezier(.18,.8,.3,1)'});
+        [...target.children].forEach((el,i)=>{
+          el.animate([{opacity:.12,transform:'translateY(20px)'},{opacity:1,transform:'none'}],
+            {duration:500,delay:Math.min(4,i)*70,fill:'backwards',easing:'cubic-bezier(.18,.8,.3,1)'});
+        });
       }
     }
-  },{rootMargin:'0px 0px -4% 0px'});
+  },{rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.chapter .wrap').forEach(el=>observer.observe(el));
 })();
